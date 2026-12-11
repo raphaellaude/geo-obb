@@ -34,9 +34,9 @@ from geoobb import (
 parcel = affinity.rotate(Polygon([(0, 0), (30, 0), (30, 10), (0, 10)]), 30)
 
 obb = oriented_bounding_box(geom_to_unique_array(parcel))  # (4, 2) array of corners
-obb_dimensions(obb)          # array([30., 10.])  -> [length, width]
-np.degrees(obb_angle(obb))   # -150.0 (direction of the long edge; equivalent to 30° mod 180°)
-polygon_from_obb(obb)        # shapely Polygon of the box
+obb_dimensions(obb)  # array([30., 10.])  -> [length, width]
+np.degrees(obb_angle(obb))  # -150.0 (direction of the long edge; equivalent to 30° mod 180°)
+polygon_from_obb(obb)  # shapely Polygon of the box
 ```
 
 It works on a `geopandas.GeoSeries` with `.map`:
