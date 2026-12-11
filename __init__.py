@@ -1,1 +1,0 @@
-from geoobb.obb import *
