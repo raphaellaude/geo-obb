@@ -93,8 +93,9 @@ uv run --group examples --with jupyterlab jupyter lab examples/
 
 ### Releasing
 
-1. Bump `version` in `pyproject.toml` (`uv version --bump minor`).
-2. Create a GitHub release. The `Publish to PyPI` workflow builds and uploads the package using
+1. Bump `version` in `pyproject.toml` (`uv version --bump minor`) and move the
+   `Unreleased` entries in [`CHANGELOG.md`](CHANGELOG.md) under the new version.
+2. Merge to `main`, then create a GitHub release with a `vX.Y.Z` tag. The `Publish to PyPI` workflow builds and uploads the package using
    [trusted publishing](https://docs.pypi.org/trusted-publishers/), so configure a trusted
    publisher for `raphaellaude/geo-obb` (workflow `publish.yml`, environment `pypi`) on PyPI first.
 

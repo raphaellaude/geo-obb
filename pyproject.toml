@@ -31,6 +31,7 @@ dependencies = [
 Homepage = "https://github.com/raphaellaude/geo-obb"
 Repository = "https://github.com/raphaellaude/geo-obb"
 Issues = "https://github.com/raphaellaude/geo-obb/issues"
+Changelog = "https://github.com/raphaellaude/geo-obb/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
