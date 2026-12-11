@@ -7,9 +7,10 @@ A lightweight set of utilities for calculating oriented bounding boxes for
 [shapely](https://shapely.readthedocs.io/) geometries.
 
 Note: I didn't know about shapely's `minimum_rotated_rectangle` when I first authored this repo.
-You may want to use their native implementation, which uses GEOS's implementation. That implementation
-is also guaranteed to be a minimum-area rotated rectangle; this implementation does not provide
-the same guarantee.
+You may want to use their native implementation, which uses GEOS's implementation. Based on some
+quick benching, the Shapely implementation is at least 30x faster. That implementation is also
+guaranteed to be a minimum-area rotated rectangle; this implementation does not provide the
+same guarantee.
 
 ## Installation
 
