@@ -167,3 +167,5 @@ data/*
 *.qgz
 examples/images
 examples/images/*
+# macOS
+.DS_Store

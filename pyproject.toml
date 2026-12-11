@@ -1,0 +1,66 @@
+[project]
+name = "geoobb"
+version = "0.1.0"
+description = "Utilities for calculating oriented bounding boxes of shapely geometries."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Raphael Laude" }]
+requires-python = ">=3.10"
+keywords = ["gis", "geospatial", "shapely", "oriented bounding box", "obb", "pca"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.24",
+    "shapely>=2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/raphaellaude/geo-obb"
+Repository = "https://github.com/raphaellaude/geo-obb"
+Issues = "https://github.com/raphaellaude/geo-obb/issues"
+Changelog = "https://github.com/raphaellaude/geo-obb/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=6",
+    "geopandas>=1.0",
+    "ruff>=0.8",
+]
+examples = [
+    "geopandas>=1.0",
+    "matplotlib>=3.8",
+    "pandas>=2.0",
+    "requests>=2.31",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "ipykernel>=6.29",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "NPY"]
