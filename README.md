@@ -3,10 +3,13 @@
 [![CI](https://github.com/raphaellaude/geo-obb/actions/workflows/ci.yml/badge.svg)](https://github.com/raphaellaude/geo-obb/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/geoobb)](https://pypi.org/project/geoobb/)
 
-A lightweight set of utilities (with examples) for calculating oriented bounding boxes (OBBs)
-of [shapely](https://shapely.readthedocs.io/) geometries. The box is aligned to the principal
-axes of the geometry's vertices (a PCA), which makes it a fast way to get the length, width and
-orientation of features like parcels or buildings.
+A lightweight set of utilities for calculating oriented bounding boxes for
+[shapely](https://shapely.readthedocs.io/) geometries.
+
+Note: I didn't know about shapely's `minimum_rotated_rectangle` when I first authored this repo.
+You may want to use their native implementation, which uses GEOS's implementation. That implementation
+is also guaranteed to be a minimum-area rotated rectangle; this implementation does not provide
+the same guarantee.
 
 ## Installation
 
@@ -58,10 +61,6 @@ dims = obbs.map(obb_dimensions)
 | `polygon_from_obb(obb)` | The OBB as a shapely `Polygon` |
 | `pca_eigenvectors(pts)` | Principal axes (a `2×2` rotation matrix, major axis first) |
 
-Note that the PCA box is not guaranteed to be the *minimum-area* rotated rectangle; for that see
-shapely's `minimum_rotated_rectangle`. It is aligned to the overall spread of the vertices
-instead, which is often a better description of a feature's orientation.
-
 ## Applications
 
 Some notes on what OBBs are useful for (see [`examples/`](examples)):
@@ -93,12 +92,5 @@ uv run --group examples --with jupyterlab jupyter lab examples/
 
 ### Releasing
 
-1. Bump `version` in `pyproject.toml` (`uv version --bump minor`) and move the
-   `Unreleased` entries in [`CHANGELOG.md`](CHANGELOG.md) under the new version.
-2. Merge to `main`, then create a GitHub release with a `vX.Y.Z` tag. The `Publish to PyPI` workflow builds and uploads the package using
-   [trusted publishing](https://docs.pypi.org/trusted-publishers/), so configure a trusted
-   publisher for `raphaellaude/geo-obb` (workflow `publish.yml`, environment `pypi`) on PyPI first.
-
-## License
-
-MIT
+1. Bump `version` in `pyproject.toml` and update the [`CHANGELOG.md`](CHANGELOG.md).
+2. Merge to `main`, then create a GitHub release with a `vX.Y.Z` tag. The `Publish to PyPI` workflow builds and uploads the package.
